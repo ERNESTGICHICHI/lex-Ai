@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexAI — Intelligent Legal Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-icon">⚖</div>
+      <div class="logo-text">
+        <span class="logo-name">LexAI</span>
+        <span class="logo-tagline">Legal Intelligence</span>
+      </div>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">&#9776;</button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">WORKSPACE</div>
+    <a class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+      <span class="nav-icon">&#9632;</span><span class="nav-label">Dashboard</span>
+    </a>
+    <a class="nav-item" data-page="matters" onclick="navigate('matters')">
+      <span class="nav-icon">&#128196;</span><span class="nav-label">Matters</span>
+      <span class="nav-badge">12</span>
+    </a>
+    <a class="nav-item" data-page="analyze" onclick="navigate('analyze')">
+      <span class="nav-icon">&#128269;</span><span class="nav-label">Analyze</span>
+    </a>
+    <a class="nav-item" data-page="drafting" onclick="navigate('drafting')">
+      <span class="nav-icon">&#9998;</span><span class="nav-label">Drafting</span>
+    </a>
+    <a class="nav-item" data-page="research" onclick="navigate('research')">
+      <span class="nav-icon">&#128218;</span><span class="nav-label">Research</span>
+    </a>
+
+    <div class="nav-section-label" style="margin-top:24px">CLIENTS</div>
+    <a class="nav-item" data-page="intake" onclick="navigate('intake')">
+      <span class="nav-icon">&#128101;</span><span class="nav-label">Client Intake</span>
+    </a>
+    <a class="nav-item" data-page="contacts" onclick="navigate('contacts')">
+      <span class="nav-icon">&#128210;</span><span class="nav-label">Contacts</span>
+    </a>
+    <a class="nav-item" data-page="billing" onclick="navigate('billing')">
+      <span class="nav-icon">&#128181;</span><span class="nav-label">Billing & Time</span>
+    </a>
+
+    <div class="nav-section-label" style="margin-top:24px">ACCOUNT</div>
+    <a class="nav-item" data-page="calendar" onclick="navigate('calendar')">
+      <span class="nav-icon">&#128197;</span><span class="nav-label">Calendar</span>
+    </a>
+    <a class="nav-item" data-page="plans" onclick="navigate('plans')">
+      <span class="nav-icon">&#11088;</span><span class="nav-label">Plans</span>
+    </a>
+    <a class="nav-item" data-page="settings" onclick="navigate('settings')">
+      <span class="nav-icon">&#9881;</span><span class="nav-label">Settings</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar">EG</div>
+      <div class="user-info">
+        <div class="user-name">Ernest Gichichi</div>
+        <div class="user-role">Senior Partner</div>
+      </div>
+      <div class="user-status-dot"></div>
+    </div>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<div class="main-wrapper">
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" onclick="toggleMobileSidebar()">&#9776;</button>
+      <div class="breadcrumb" id="breadcrumb">Dashboard</div>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" placeholder="Quick search matters, clients, documents..." />
+        <kbd>Ctrl K</kbd>
+      </div>
+      <button class="icon-btn" id="notifBtn" onclick="toggleNotifications()">
+        <span>&#128276;</span>
+        <span class="notif-dot"></span>
+      </button>
+      <button class="icon-btn">&#10067;</button>
+      <div class="avatar-sm">EG</div>
+    </div>
+  </header>
+
+  <!-- Notification Panel -->
+  <div class="notif-panel" id="notifPanel">
+    <div class="notif-header">
+      <span>Notifications</span>
+      <button onclick="markAllRead()">Mark all read</button>
+    </div>
+    <div class="notif-item unread">
+      <div class="notif-dot-item"></div>
+      <div>
+        <div class="notif-title">Deadline Alert: Smith v. Jones</div>
+        <div class="notif-time">Motion filing due in 48 hours</div>
+      </div>
+    </div>
+    <div class="notif-item unread">
+      <div class="notif-dot-item"></div>
+      <div>
+        <div class="notif-title">New Client Intake Submitted</div>
+        <div class="notif-time">Acme Corp — Corporate matter</div>
+      </div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-dot-item" style="background:transparent;border:2px solid var(--border)"></div>
+      <div>
+        <div class="notif-title">Contract Analysis Complete</div>
+        <div class="notif-time">MSA_ClientAlpha.pdf — 3 flags found</div>
+      </div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-dot-item" style="background:transparent;border:2px solid var(--border)"></div>
+      <div>
+        <div class="notif-title">Invoice #1042 Paid</div>
+        <div class="notif-time">Miller Estate Planning — $4,200</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page Content -->
+  <main class="page-content" id="pageContent">
+
+    <!-- ═══════════════════════════ DASHBOARD ═══════════════════════════ -->
+    <div class="page" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Good morning, Ernest &#9728;</h1>
+          <p class="page-subtitle">Here's your legal operations overview for today, April 13</p>
+        </div>
+        <button class="btn-primary" onclick="navigate('intake')">+ New Matter</button>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-red">
+          <div class="kpi-icon">&#128196;</div>
+          <div class="kpi-value">47</div>
+          <div class="kpi-label">Active Matters</div>
+          <div class="kpi-trend">&#8593; 8% this month</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">&#128269;</div>
+          <div class="kpi-value">1,284</div>
+          <div class="kpi-label">Contracts Analyzed</div>
+          <div class="kpi-trend">&#8593; 12.5% this week</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">&#128197;</div>
+          <div class="kpi-value" style="color:#C41E3A">3</div>
+          <div class="kpi-label">Deadlines This Week</div>
+          <div class="kpi-trend" style="color:#C41E3A">&#9888; Requires attention</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">&#128181;</div>
+          <div class="kpi-value">$84.2K</div>
+          <div class="kpi-label">Billed This Month</div>
+          <div class="kpi-trend">&#8593; 18% vs last month</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">&#9989;</div>
+          <div class="kpi-value">98.4%</div>
+          <div class="kpi-label">Compliance Score</div>
+          <div class="kpi-trend">&#8593; Top quartile</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <!-- Quick Actions -->
+        <div class="card quick-actions-card">
+          <div class="card-header">
+            <h2 class="card-title">Quick Actions</h2>
+          </div>
+          <div class="action-grid">
+            <button class="action-tile action-red" onclick="navigate('analyze')">
+              <span class="action-icon">&#128269;</span>
+              <span class="action-label">Analyze Contract</span>
+            </button>
+            <button class="action-tile" onclick="navigate('drafting')">
+              <span class="action-icon">&#9998;</span>
+              <span class="action-label">Draft Document</span>
+            </button>
+            <button class="action-tile" onclick="navigate('research')">
+              <span class="action-icon">&#128218;</span>
+              <span class="action-label">Legal Research</span>
+            </button>
+            <button class="action-tile" onclick="navigate('intake')">
+              <span class="action-icon">&#128101;</span>
+              <span class="action-label">Client Intake</span>
+            </button>
+            <button class="action-tile" onclick="navigate('billing')">
+              <span class="action-icon">&#9201;</span>
+              <span class="action-label">Log Time</span>
+            </button>
+            <button class="action-tile" onclick="navigate('calendar')">
+              <span class="action-icon">&#128197;</span>
+              <span class="action-label">View Calendar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Upcoming Deadlines -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">&#9888; Upcoming Deadlines</h2>
+            <a class="card-link" onclick="navigate('calendar')">View all</a>
+          </div>
+          <div class="deadline-list">
+            <div class="deadline-item deadline-urgent">
+              <div class="deadline-bar"></div>
+              <div class="deadline-info">
+                <div class="deadline-name">Smith v. Jones — Motion to Dismiss</div>
+                <div class="deadline-meta">US District Court, S.D.N.Y.</div>
+              </div>
+              <div class="deadline-date">
+                <div class="deadline-days urgent">2d</div>
+                <div class="deadline-abs">Apr 15</div>
+              </div>
+            </div>
+            <div class="deadline-item deadline-warn">
+              <div class="deadline-bar" style="background:#F59E0B"></div>
+              <div class="deadline-info">
+                <div class="deadline-name">Acme Corp — NDA Renewal</div>
+                <div class="deadline-meta">Contract deadline</div>
+              </div>
+              <div class="deadline-date">
+                <div class="deadline-days warn">5d</div>
+                <div class="deadline-abs">Apr 18</div>
+              </div>
+            </div>
+            <div class="deadline-item">
+              <div class="deadline-bar" style="background:#10B981"></div>
+              <div class="deadline-info">
+                <div class="deadline-name">Miller Estate — Trust Filing</div>
+                <div class="deadline-meta">Probate Court, NY</div>
+              </div>
+              <div class="deadline-date">
+                <div class="deadline-days ok">14d</div>
+                <div class="deadline-abs">Apr 27</div>
+              </div>
+            </div>
+            <div class="deadline-item">
+              <div class="deadline-bar" style="background:#10B981"></div>
+              <div class="deadline-info">
+                <div class="deadline-name">Sterling Holdings — SEC Filing</div>
+                <div class="deadline-meta">Regulatory compliance</div>
+              </div>
+              <div class="deadline-date">
+                <div class="deadline-days ok">21d</div>
+                <div class="deadline-abs">May 4</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Recent Activity</h2>
+            <a class="card-link" onclick="navigate('matters')">View all</a>
+          </div>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-icon ai-red">&#128196;</div>
+              <div class="activity-body">
+                <div class="activity-title">MSA_Client_Alpha.pdf analyzed</div>
+                <div class="activity-desc">3 critical flags · Indemnity clause risk detected</div>
+                <div class="activity-time">2 hours ago</div>
+              </div>
+              <span class="badge badge-danger">HIGH RISK</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon ai-green">&#9998;</div>
+              <div class="activity-body">
+                <div class="activity-title">NDA drafted for Acme Corp</div>
+                <div class="activity-desc">Mutual NDA — Technology sector</div>
+                <div class="activity-time">5 hours ago</div>
+              </div>
+              <span class="badge badge-success">COMPLETE</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon ai-blue">&#128101;</div>
+              <div class="activity-body">
+                <div class="activity-title">New intake: Johnson & Associates</div>
+                <div class="activity-desc">Corporate matter · Conflict check passed</div>
+                <div class="activity-time">Yesterday</div>
+              </div>
+              <span class="badge badge-info">NEW</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon ai-orange">&#128181;</div>
+              <div class="activity-body">
+                <div class="activity-title">Invoice #1042 sent to Miller Estate</div>
+                <div class="activity-desc">$4,200 — Estate planning services</div>
+                <div class="activity-time">Yesterday</div>
+              </div>
+              <span class="badge badge-warning">PENDING</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Insights -->
+        <div class="card ai-insights-card">
+          <div class="card-header">
+            <h2 class="card-title">&#129504; AI Insights</h2>
+            <span class="badge badge-red">LIVE</span>
+          </div>
+          <div class="insight-list">
+            <div class="insight-item">
+              <div class="insight-icon">&#9888;</div>
+              <div class="insight-body">
+                <div class="insight-title">Liability Exposure Detected</div>
+                <div class="insight-desc">Section 14.2 in MSA_Alpha lacks monetary cap — unlimited liability risk.</div>
+              </div>
+              <button class="insight-btn" onclick="navigate('analyze')">Review</button>
+            </div>
+            <div class="insight-item">
+              <div class="insight-icon" style="background:#FEF3C7;color:#D97706">&#128161;</div>
+              <div class="insight-body">
+                <div class="insight-title">Non-Compete May Be Unenforceable</div>
+                <div class="insight-desc">Johnson NDA clause conflicts with CA Bus. & Prof. Code §16600.</div>
+              </div>
+              <button class="insight-btn" onclick="navigate('research')">Research</button>
+            </div>
+            <div class="insight-item">
+              <div class="insight-icon" style="background:#D1FAE5;color:#065F46">&#10003;</div>
+              <div class="insight-body">
+                <div class="insight-title">GDPR Compliance Clear</div>
+                <div class="insight-desc">Sterling data processing agreement meets all EU requirements.</div>
+              </div>
+              <button class="insight-btn">View</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ MATTERS ═══════════════════════════ -->
+    <div class="page" id="page-matters" style="display:none">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Matters</h1>
+          <p class="page-subtitle">Manage all active and archived legal matters</p>
+        </div>
+        <button class="btn-primary" onclick="navigate('intake')">+ New Matter</button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="setFilterTab(this)">All (47)</button>
+          <button class="filter-tab" onclick="setFilterTab(this)">Active (32)</button>
+          <button class="filter-tab" onclick="setFilterTab(this)">Pending (8)</button>
+          <button class="filter-tab" onclick="setFilterTab(this)">Closed (7)</button>
+        </div>
+        <div class="filter-right">
+          <select class="select-sm">
+            <option>All Types</option>
+            <option>Corporate</option>
+            <option>Litigation</option>
+            <option>Real Estate</option>
+            <option>Estate</option>
+          </select>
+          <input type="text" class="input-sm" placeholder="&#128269; Search matters..." />
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Matter Name</th>
+              <th>Client</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Attorney</th>
+              <th>Deadline</th>
+              <th>Risk</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="table-row" onclick="showMatterDetail('Smith v. Jones')">
+              <td><div class="matter-name">Smith v. Jones</div><div class="matter-id">#M-2024-0891</div></td>
+              <td>Robert Smith</td>
+              <td><span class="type-tag type-lit">Litigation</span></td>
+              <td><span class="status-dot active"></span> Active</td>
+              <td>J. Donovan</td>
+              <td class="text-danger">Apr 15, 2026</td>
+              <td><span class="risk-badge risk-high">High</span></td>
+              <td><button class="icon-btn-sm">&#8942;</button></td>
+            </tr>
+            <tr class="table-row" onclick="showMatterDetail('Acme Corp NDA')">
+              <td><div class="matter-name">Acme Corp NDA Renewal</div><div class="matter-id">#M-2024-0892</div></td>
+              <td>Acme Corp</td>
+              <td><span class="type-tag type-corp">Corporate</span></td>
+              <td><span class="status-dot active"></span> Active</td>
+              <td>J. Donovan</td>
+              <td class="text-warning">Apr 18, 2026</td>
+              <td><span class="risk-badge risk-medium">Medium</span></td>
+              <td><button class="icon-btn-sm">&#8942;</button></td>
+            </tr>
+            <tr class="table-row" onclick="showMatterDetail('Miller Estate')">
+              <td><div class="matter-name">Miller Estate Planning</div><div class="matter-id">#M-2024-0887</div></td>
+              <td>David Miller</td>
+              <td><span class="type-tag type-est">Estate</span></td>
+              <td><span class="status-dot active"></span> Active</td>
+              <td>J. Donovan</td>
+              <td>Apr 27, 2026</td>
+              <td><span class="risk-badge risk-low">Low</span></td>
+              <td><button class="icon-btn-sm">&#8942;</button></td>
+            </tr>
+            <tr class="table-row">
+              <td><div class="matter-name">Sterling Holdings SEC</div><div class="matter-id">#M-2024-0880</div></td>
+              <td>Sterling Holdings</td>
+              <td><span class="type-tag type-corp">Corporate</span></td>
+              <td><span class="status-dot pending"></span> Pending</td>
+              <td>J. Donovan</td>
+              <td>May 4, 2026</td>
+              <td><span class="risk-badge risk-low">Low</span></td>
+              <td><button class="icon-btn-sm">&#8942;</button></td>
+            </tr>
+            <tr class="table-row">
+              <td><div class="matter-name">Johnson Commercial Lease</div><div class="matter-id">#M-2024-0875</div></td>
+              <td>Johnson & Associates</td>
+              <td><span class="type-tag type-re">Real Estate</span></td>
+              <td><span class="status-dot active"></span> Active</td>
+              <td>J. Donovan</td>
+              <td>May 12, 2026</td>
+              <td><span class="risk-badge risk-medium">Medium</span></td>
+              <td><button class="icon-btn-sm">&#8942;</button></td>
+            </tr>
+            <tr class="table-row">
+              <td><div class="matter-name">Tech Startup IP Agreement</div><div class="matter-id">#M-2024-0870</div></td>
+              <td>NovaSpark LLC</td>
+              <td><span class="type-tag type-corp">Corporate</span></td>
+              <td><span class="status-dot closed"></span> Closed</td>
+              <td>J. Donovan</td>
+              <td>—</td>
+              <td><span class="risk-badge risk-low">Low</span></td>
+              <td><button class="icon-btn-sm">&#8942;</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Matter Detail Modal -->
+      <div class="modal-overlay" id="matterModal" onclick="closeMatterModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <h2 id="modalTitle">Matter Details</h2>
+            <button class="modal-close" onclick="closeMatterModal()">&#10005;</button>
+          </div>
+          <div class="modal-body">
+            <div class="modal-grid">
+              <div class="modal-section">
+                <div class="modal-label">Client</div>
+                <div class="modal-value">Robert Smith</div>
+              </div>
+              <div class="modal-section">
+                <div class="modal-label">Type</div>
+                <div class="modal-value">Litigation</div>
+              </div>
+              <div class="modal-section">
+                <div class="modal-label">Status</div>
+                <div class="modal-value"><span class="status-dot active"></span> Active</div>
+              </div>
+              <div class="modal-section">
+                <div class="modal-label">Responsible Attorney</div>
+                <div class="modal-value">James Donovan</div>
+              </div>
+            </div>
+            <div class="modal-notes">
+              <div class="modal-label">Notes</div>
+              <textarea class="textarea-field" rows="4">Motion to Dismiss briefing in progress. Awaiting deposition transcripts from opposing counsel. Next court date scheduled for April 22, 2026.</textarea>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:20px">
+              <button class="btn-primary" onclick="closeMatterModal()">Save Changes</button>
+              <button class="btn-outline" onclick="navigate('analyze')">Analyze Documents</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ ANALYZE ═══════════════════════════ -->
+    <div class="page" id="page-analyze" style="display:none">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Contract Intelligence</h1>
+          <p class="page-subtitle">Upload documents for AI-powered risk analysis and clause extraction</p>
+        </div>
+      </div>
+
+      <div class="analyze-grid">
+        <div class="analyze-left">
+          <!-- Upload Zone -->
+          <div class="card upload-zone" id="uploadZone" onclick="triggerUpload()" ondragover="handleDragOver(event)" ondrop="handleDrop(event)" ondragleave="handleDragLeave(event)">
+            <div class="upload-icon">&#128196;</div>
+            <div class="upload-title">Drop Contract Here</div>
+            <div class="upload-sub">PDF, DOCX, or scanned images up to 50MB</div>
+            <button class="btn-primary" style="margin-top:16px" onclick="event.stopPropagation();triggerUpload()">
+              Select Document +
+            </button>
+            <input type="file" id="fileInput" style="display:none" accept=".pdf,.docx,.doc" onchange="handleFile(event)" />
+          </div>
+
+          <!-- Analysis Results (hidden until file loaded) -->
+          <div id="analysisResults" style="display:none">
+            <div class="card" style="margin-top:20px">
+              <div class="card-header">
+                <h2 class="card-title">&#128196; MSA_Client_Alpha.pdf</h2>
+                <span class="confidence-badge">98.4% Confidence</span>
+              </div>
+              <div class="clause-list">
+                <div class="clause-item">
+                  <div class="clause-icon clause-red">!</div>
+                  <div class="clause-body">
+                    <div class="clause-title">Unlimited Liability — Section 14.2</div>
+                    <div class="clause-text">"The party shall indemnify and hold harmless..." — No monetary cap specified. Unlimited exposure risk.</div>
+                  </div>
+                  <span class="risk-badge risk-high">Critical</span>
+                </div>
+                <div class="clause-item">
+                  <div class="clause-icon clause-yellow">!</div>
+                  <div class="clause-body">
+                    <div class="clause-title">Auto-Renewal — Section 8.1</div>
+                    <div class="clause-text">Contract auto-renews annually with 30-day notice window — shorter than industry standard 90 days.</div>
+                  </div>
+                  <span class="risk-badge risk-medium">Moderate</span>
+                </div>
+                <div class="clause-item">
+                  <div class="clause-icon clause-green">&#10003;</div>
+                  <div class="clause-body">
+                    <div class="clause-title">GDPR Compliance — Section 12</div>
+                    <div class="clause-text">Data processing agreement meets EU requirements. Appropriate safeguards in place.</div>
+                  </div>
+                  <span class="risk-badge risk-low">Clear</span>
+                </div>
+                <div class="clause-item">
+                  <div class="clause-icon clause-yellow">!</div>
+                  <div class="clause-body">
+                    <div class="clause-title">IP Ownership — Section 7.3</div>
+                    <div class="clause-text">Work-for-hire clause ambiguous regarding pre-existing IP. Recommend clarification.</div>
+                  </div>
+                  <span class="risk-badge risk-medium">Review</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:12px;margin-top:20px">
+                <button class="btn-primary">Download Report</button>
+                <button class="btn-outline">Suggest Revisions</button>
+                <button class="btn-outline">Add to Matter</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="analyze-right">
+          <!-- AI Intelligence Hub -->
+          <div class="card intel-hub">
+            <div class="card-header">
+              <h2 class="card-title">&#129504; Intelligence Hub</h2>
+            </div>
+            <div class="intel-score">
+              <div class="score-ring" id="scoreRing">
+                <svg viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="#F1F3F5" stroke-width="10"/>
+                  <circle id="scoreArc" cx="60" cy="60" r="50" fill="none" stroke="#C41E3A" stroke-width="10"
+                    stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round"
+                    transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1.5s ease"/>
+                </svg>
+                <div class="score-label">
+                  <div class="score-number" id="scoreNumber">—</div>
+                  <div class="score-text">Risk Score</div>
+                </div>
+              </div>
+            </div>
+            <div class="intel-stats">
+              <div class="intel-stat">
+                <div class="intel-stat-val" id="statCritical">—</div>
+                <div class="intel-stat-label">Critical Flags</div>
+              </div>
+              <div class="intel-stat">
+                <div class="intel-stat-val" id="statClauses">—</div>
+                <div class="intel-stat-label">Clauses Parsed</div>
+              </div>
+              <div class="intel-stat">
+                <div class="intel-stat-val" id="statPages">—</div>
+                <div class="intel-stat-label">Pages</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Analyses -->
+          <div class="card" style="margin-top:20px">
+            <div class="card-header">
+              <h2 class="card-title">Recent Analyses</h2>
+            </div>
+            <div class="recent-analysis-list">
+              <div class="recent-analysis-item" onclick="loadDemo()">
+                <div class="ra-icon">&#128196;</div>
+                <div class="ra-body">
+                  <div class="ra-name">MSA_Client_Alpha.pdf</div>
+                  <div class="ra-time">2 hours ago</div>
+                </div>
+                <span class="risk-badge risk-high">3 flags</span>
+              </div>
+              <div class="recent-analysis-item">
+                <div class="ra-icon">&#128196;</div>
+                <div class="ra-body">
+                  <div class="ra-name">NDA_Acme_Corp.pdf</div>
+                  <div class="ra-time">Yesterday</div>
+                </div>
+                <span class="risk-badge risk-low">Clear</span>
+              </div>
+              <div class="recent-analysis-item">
+                <div class="ra-icon">&#128196;</div>
+                <div class="ra-body">
+                  <div class="ra-name">Lease_Johnson_HQ.docx</div>
+                  <div class="ra-time">2 days ago</div>
+                </div>
+                <span class="risk-badge risk-medium">1 flag</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ DRAFTING ═══════════════════════════ -->
+    <div class="page" id="page-drafting" style="display:none">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">AI Document Drafting</h1>
+          <p class="page-subtitle">Generate professional legal documents in seconds</p>
+        </div>
+      </div>
+
+      <div class="draft-grid">
+        <div class="draft-left">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Document Type</h2></div>
+            <div class="template-grid">
+              <button class="template-btn active" onclick="selectTemplate(this,'NDA')">
+                <span class="template-icon">&#128274;</span>NDA
+              </button>
+              <button class="template-btn" onclick="selectTemplate(this,'MSA')">
+                <span class="template-icon">&#129309;</span>MSA
+              </button>
+              <button class="template-btn" onclick="selectTemplate(this,'Employment')">
+                <span class="template-icon">&#128188;</span>Employment
+              </button>
+              <button class="template-btn" onclick="selectTemplate(this,'Lease')">
+                <span class="template-icon">&#127968;</span>Lease
+              </button>
+              <button class="template-btn" onclick="selectTemplate(this,'Settlement')">
+                <span class="template-icon">&#9878;</span>Settlement
+              </button>
+              <button class="template-btn" onclick="selectTemplate(this,'SOW')">
+                <span class="template-icon">&#128203;</span>SOW
+              </button>
+              <button class="template-btn" onclick="selectTemplate(this,'Partnership')">
+                <span class="template-icon">&#129309;</span>Partnership
+              </button>
+              <button class="template-btn" onclick="selectTemplate(this,'Will & Trust')">
+                <span class="template-icon">&#9998;</span>Will & Trust
+              </button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:20px">
+            <div class="card-header"><h2 class="card-title">Document Details</h2></div>
+            <div class="form-group">
+              <label class="form-label">Parties Involved</label>
+              <input type="text" class="form-input" placeholder="e.g. Acme Corp and Johnson Ltd" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Jurisdiction</label>
+                <select class="form-input">
+                  <option>New York</option>
+                  <option>California</option>
+                  <option>Delaware</option>
+                  <option>Texas</option>
+                  <option>Federal</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Governing Law</label>
+                <select class="form-input">
+                  <option>US Law</option>
+                  <option>English Law</option>
+                  <option>EU Law</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Key Terms & Instructions</label>
+              <textarea class="textarea-field" rows="4" placeholder="Describe specific terms, exclusions, duration, compensation, etc..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tone</label>
+              <div class="tone-buttons">
+                <button class="tone-btn active" onclick="selectTone(this)">Standard</button>
+                <button class="tone-btn" onclick="selectTone(this)">Aggressive</button>
+                <button class="tone-btn" onclick="selectTone(this)">Client-Friendly</button>
+              </div>
+            </div>
+            <button class="btn-primary btn-full" onclick="generateDraft()">&#129504; Generate Document</button>
+          </div>
+        </div>
+
+        <div class="draft-right">
+          <div class="card draft-preview">
+            <div class="card-header">
+              <h2 class="card-title">&#128196; Document Preview</h2>
+              <div style="display:flex;gap:8px">
+                <button class="btn-sm-outline">Edit</button>
+                <button class="btn-sm-outline">&#128190; Save</button>
+                <button class="btn-sm-red">&#11015; Export</button>
+              </div>
+            </div>
+            <div class="doc-preview" id="docPreview">
+              <div class="doc-placeholder">
+                <div class="doc-placeholder-icon">&#128196;</div>
+                <div>Select a document type and fill in the details,<br>then click <strong>Generate Document</strong> to create your draft.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ RESEARCH ═══════════════════════════ -->
+    <div class="page" id="page-research" style="display:none">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Legal Research</h1>
+          <p class="page-subtitle">AI-powered case law, statute, and precedent research</p>
+        </div>
+      </div>
+
+      <div class="research-grid">
+        <div class="research-left">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Suggested Queries</h2></div>
+            <div class="research-suggestions">
+              <div class="suggestion-card" onclick="fillResearch(this)">
+                <div class="suggestion-icon">&#9878;</div>
+                <div>
+                  <div class="suggestion-title">Find precedents for NDA breach</div>
+                  <div class="suggestion-desc">Cases involving unauthorized disclosure of technical IP</div>
+                </div>
+              </div>
+              <div class="suggestion-card" onclick="fillResearch(this)">
+                <div class="suggestion-icon">&#128196;</div>
+                <div>
+                  <div class="suggestion-title">Summarize property law updates</div>
+                  <div class="suggestion-desc">Recent legislation on residential tenant protections</div>
+                </div>
+              </div>
+              <div class="suggestion-card" onclick="fillResearch(this)">
+                <div class="suggestion-icon">&#9878;</div>
+                <div>
+                  <div class="suggestion-title">CA Non-Compete Enforceability</div>
+                  <div class="suggestion-desc">Analysis of Business and Professions Code § 16600</div>
+                </div>
+              </div>
+              <div class="suggestion-card" onclick="fillResearch(this)">
+                <div class="suggestion-icon">&#9878;</div>
+                <div>
+                  <div class="suggestion-title">GDPR Compliance for Startups</div>
+                  <div class="suggestion-desc">Key requirements for early-stage tech companies</div>
+                </div>
+              </div>
+              <div class="suggestion-card" onclick="fillResearch(this)">
+                <div class="suggestion-icon">&#128196;</div>
+                <div>
+                  <div class="suggestion-title">Force Majeure Post-COVID</div>
+                  <div class="suggestion-desc">How courts interpret force majeure clauses since 2020</div>
+                </div>
+              </div>
+              <div class="suggestion-card" onclick="fillResearch(this)">
+                <div class="suggestion-icon">&#128196;</div>
+                <div>
+                  <div class="suggestion-title">SOX Compliance Requirements</div>
+                  <div class="suggestion-desc">Sarbanes-Oxley obligations for public companies</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="research-right">
+          <div class="card research-chat-card">
+            <div class="research-messages" id="researchMessages">
+              <div class="res-message ai-message">
+                <div class="res-avatar">&#129504;</div>
+                <div class="res-bubble">
+                  Hello! I'm your legal research AI. Ask me about case law, statutes, regulations, or legal concepts. I can search across federal and state databases to provide relevant precedents and analysis.
+                </div>
+              </div>
+            </div>
+            <div class="research-input-bar">
+              <button class="attach-btn" title="Attach document">&#128206;</button>
+              <input type="text" class="research-input" id="researchInput" placeholder="Ask LexAI a legal question..." onkeydown="handleResearchKey(event)" />
+              <button class="send-btn" onclick="sendResearch()">&#10148;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ INTAKE ═══════════════════════════ -->
+    <div class="page" id="page-intake" style="display:none">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Client Intake</h1>
+          <p class="page-subtitle">Onboard new clients and screen for conflicts of interest</p>
+        </div>
+      </div>
+
+      <div class="intake-grid">
+        <div class="intake-left">
+          <div class="card">
+            <div class="card-section-title">CLIENT INFORMATION</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Full Legal Name *</label>
+                <input type="text" class="form-input" placeholder="e.g. Alexander Sterling" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Entity Name (Optional)</label>
+                <input type="text" class="form-input" placeholder="e.g. Sterling Holdings Ltd." />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">SSN / EIN (Encrypted)</label>
+                <input type="text" class="form-input" placeholder="•••-••-••••" />
+              </div>
+            </div>
+
+            <div class="card-section-title" style="margin-top:24px">MATTER CLASSIFICATION</div>
+            <div class="matter-type-grid">
+              <div class="matter-type-btn active" onclick="selectMatterType(this,'corporate')">
+                <span class="mt-icon">&#128188;</span>
+                <span>Corporate</span>
+              </div>
+              <div class="matter-type-btn" onclick="selectMatterType(this,'litigation')">
+                <span class="mt-icon">&#9878;</span>
+                <span>Litigation</span>
+              </div>
+              <div class="matter-type-btn" onclick="selectMatterType(this,'realestate')">
+                <span class="mt-icon">&#127968;</span>
+                <span>Real Estate</span>
+              </div>
+              <div class="matter-type-btn" onclick="selectMatterType(this,'estate')">
+                <span class="mt-icon">&#9998;</span>
+                <span>Estate</span>
+              </div>
+              <div class="matter-type-btn" onclick="selectMatterType(this,'ip')">
+                <span class="mt-icon">&#128274;</span>
+                <span>IP / Patent</span>
+              </div>
+              <div class="matter-type-btn" onclick="selectMatterType(this,'employment')">
+                <span class="mt-icon">&#128101;</span>
+                <span>Employment</span>
+              </div>
+            </div>
+
+            <div class="card-section-title" style="margin-top:24px">COMMUNICATION</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Email Address *</label>
+                <input type="email" class="form-input" placeholder="client@example.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-input" placeholder="+1 (555) 000-0000" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Preferred Contact Method</label>
+              <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="contact" checked /> Email</label>
+                <label class="radio-label"><input type="radio" name="contact" /> Phone</label>
+                <label class="radio-label"><input type="radio" name="contact" /> Both</label>
+              </div>
+            </div>
+
+            <div class="card-section-title" style="margin-top:24px">CONFLICT SCREENING</div>
+            <div class="conflict-check-box">
+              <div class="conflict-icon">&#9876;</div>
+              <div class="conflict-body">
+                <div class="conflict-title">AI Conflict of Interest Screening</div>
+                <div class="conflict-desc">LexAI will automatically screen this client against all existing matters, opposing parties, and related entities upon submission.</div>
+              </div>
+              <div class="conflict-status" id="conflictStatus">Pending</div>
+            </div>
+
+            <div class="form-group" style="margin-top:16px">
+              <label class="form-label">Describe the Legal Matter</label>
+              <textarea class="textarea-field" rows="4" placeholder="Provide a brief description of the legal issue or service needed..."></textarea>
+            </div>
+
+            <button class="btn-primary btn-full btn-lg" onclick="processIntake()" style="margin-top:8px">
+              &#10148; Process Intake & Screen for Conflicts
+            </button>
+          </div>
+        </div>
+
+        <div class="intake-right">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Self-Service Intake</h2>
+            </div>
+            <p class="card-desc">Securely invite clients to provide their own data. LexAI will pre-screen their responses for potential conflicts of interest.</p>
+            <button class="btn-red-outline btn-full" onclick="generateIntakeLink()">
+              + Generate Intake Link
+            </button>
+            <div id="generatedLink" style="display:none;margin-top:16px">
+              <div class="generated-link-box">
+                <div class="link-text" id="linkText"></div>
+                <button class="copy-btn" onclick="copyLink()">Copy</button>
+              </div>
+              <div class="link-meta">Expires in 48 hours · Secure encrypted connection</div>
+            </div>
+
+            <div class="card-section-title" style="margin-top:28px">ACTIVE LINKS</div>
+            <div id="activeLinks">
+              <div class="active-link-item">
+                <div class="al-dot"></div>
+                <div class="al-body">
+                  <div class="al-name">Acme Merger Project</div>
+                  <div class="al-expires">Expires in 24h</div>
+                </div>
+                <button class="icon-btn-sm">&#8942;</button>
+              </div>
+              <div class="active-link-item">
+                <div class="al-dot"></div>
+                <div class="al-body">
+                  <div class="al-name">Estate Planning — Miller</div>
+                  <div class="al-expires">Expires in 3d</div>
+                </div>
+                <button class="icon-btn-sm">&#8942;</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:20px">
+            <div class="card-header"><h2 class="card-title">Recent Intakes</h2></div>
+            <div class="recent-intake-list">
+              <div class="intake-item-row">
+                <div class="intake-avatar">AC</div>
+                <div class="intake-body">
+                  <div class="intake-name">Acme Corp</div>
+                  <div class="intake-type">Corporate · Today</div>
+                </div>
+                <span class="badge badge-success">Passed</span>
+              </div>
+              <div class="intake-item-row">
+                <div class="intake-avatar">DM</div>
+                <div class="intake-body">
+                  <div class="intake-name">David Miller</div>
+                  <div class="intake-type">Estate · Yesterday</div>
+                </div>
+                <span class="badge badge-success">Passed</span>
+              </div>
+              <div class="intake-item-row">
+                <div class="intake-avatar">NL</div>
+                <div class="intake-body">
+                  <div class="intake-name">NovaSpark LLC</div>
+                  <div class="intake-type">Corporate · 3 days ago</div>
+                </div>
+                <span class="badge badge-danger">Conflict!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ BILLING ═══════════════════════════ -->
+    <div class="page" id="page-billing" style="display:none">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Billing & Time Tracking</h1>
+          <p class="page-subtitle">Track billable hours and manage invoices</p>
+        </div>
+        <button class="btn-primary" onclick="startTimer()">&#9201; Start Timer</button>
+      </div>
+
+      <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="kpi-card kpi-red">
+          <div class="kpi-value">$84.2K</div>
+          <div class="kpi-label">Billed This Month</div>
+          <div class="kpi-trend">&#8593; 18%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">$12.4K</div>
+          <div class="kpi-label">Outstanding</div>
+          <div class="kpi-trend">3 invoices</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">342h</div>
+          <div class="kpi-label">Hours This Month</div>
+          <div class="kpi-trend">Billable</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">$246/h</div>
+          <div class="kpi-label">Effective Rate</div>
+          <div class="kpi-trend">&#8593; $12 vs last month</div>
+        </div>
+      </div>
+
+      <div class="billing-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Time Entries — Today</h2>
+            <button class="btn-sm-red" onclick="addTimeEntry()">+ Add Entry</button>
+          </div>
+          <div id="timeEntries">
+            <div class="time-entry">
+              <div class="te-matter">Smith v. Jones</div>
+              <div class="te-desc">Motion to Dismiss — Research & drafting</div>
+              <div class="te-time">3.5h</div>
+              <div class="te-amount">$875</div>
+              <button class="icon-btn-sm">&#8942;</button>
+            </div>
+            <div class="time-entry">
+              <div class="te-matter">Acme Corp</div>
+              <div class="te-desc">NDA review and client call</div>
+              <div class="te-time">1.5h</div>
+              <div class="te-amount">$375</div>
+              <button class="icon-btn-sm">&#8942;</button>
+            </div>
+            <div class="time-entry">
+              <div class="te-matter">Miller Estate</div>
+              <div class="te-desc">Trust document preparation</div>
+              <div class="te-time">2.0h</div>
+              <div class="te-amount">$500</div>
+              <button class="icon-btn-sm">&#8942;</button>
+            </div>
+          </div>
+          <div class="te-total">
+            <span>Today's Total:</span>
+            <span class="te-total-val">7.0h · $1,750</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Recent Invoices</h2>
+            <button class="btn-sm-red">+ New Invoice</button>
+          </div>
+          <div class="invoice-list">
+            <div class="invoice-row">
+              <div class="inv-num">#1042</div>
+              <div class="inv-client">Miller Estate</div>
+              <div class="inv-amount">$4,200</div>
+              <span class="badge badge-warning">Pending</span>
+            </div>
+            <div class="invoice-row">
+              <div class="inv-num">#1041</div>
+              <div class="inv-client">Acme Corp</div>
+              <div class="inv-amount">$8,500</div>
+              <span class="badge badge-success">Paid</span>
+            </div>
+            <div class="invoice-row">
+              <div class="inv-num">#1040</div>
+              <div class="inv-client">Smith (Robert)</div>
+              <div class="inv-amount">$12,000</div>
+              <span class="badge badge-success">Paid</span>
+            </div>
+            <div class="invoice-row">
+              <div class="inv-num">#1039</div>
+              <div class="inv-client">NovaSpark LLC</div>
+              <div class="inv-amount">$3,800</div>
+              <span class="badge badge-danger">Overdue</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ CONTACTS ═══════════════════════════ -->
+    <div class="page" id="page-contacts" style="display:none">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Contacts</h1>
+          <p class="page-subtitle">Clients, opposing counsel, experts, and court contacts</p>
+        </div>
+        <button class="btn-primary">+ Add Contact</button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="setFilterTab(this)">All</button>
+          <button class="filter-tab" onclick="setFilterTab(this)">Clients</button>
+          <button class="filter-tab" onclick="setFilterTab(this)">Counsel</button>
+          <button class="filter-tab" onclick="setFilterTab(this)">Experts</button>
+          <button class="filter-tab" onclick="setFilterTab(this)">Courts</button>
+        </div>
+        <input type="text" class="input-sm" placeholder="&#128269; Search contacts..." />
+      </div>
+
+      <div class="contacts-grid">
+        <div class="contact-card" onclick="showToast('Opening Robert Smith...')">
+          <div class="contact-avatar" style="background:#C41E3A;color:#fff">RS</div>
+          <div class="contact-name">Robert Smith</div>
+          <div class="contact-role">Client · Litigation</div>
+          <div class="contact-email">r.smith@email.com</div>
+          <div class="contact-actions">
+            <button class="btn-sm-outline">&#9993; Email</button>
+            <button class="btn-sm-outline">&#128196; Matters</button>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-avatar" style="background:#1E40AF;color:#fff">AC</div>
+          <div class="contact-name">Acme Corp</div>
+          <div class="contact-role">Client · Corporate</div>
+          <div class="contact-email">legal@acme.com</div>
+          <div class="contact-actions">
+            <button class="btn-sm-outline">&#9993; Email</button>
+            <button class="btn-sm-outline">&#128196; Matters</button>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-avatar" style="background:#065F46;color:#fff">DM</div>
+          <div class="contact-name">David Miller</div>
+          <div class="contact-role">Client · Estate</div>
+          <div class="contact-email">dmiller@mail.com</div>
+          <div class="contact-actions">
+            <button class="btn-sm-outline">&#9993; Email</button>
+            <button class="btn-sm-outline">&#128196; Matters</button>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-avatar" style="background:#7C3AED;color:#fff">PJ</div>
+          <div class="contact-name">Patricia Jones</div>
+          <div class="contact-role">Opposing Counsel</div>
+          <div class="contact-email">pjones@lawfirm.com</div>
+          <div class="contact-actions">
+            <button class="btn-sm-outline">&#9993; Email</button>
+            <button class="btn-sm-outline">&#128196; Matters</button>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-avatar" style="background:#92400E;color:#fff">ME</div>
+          <div class="contact-name">Dr. Marcus Ellis</div>
+          <div class="contact-role">Expert Witness · Finance</div>
+          <div class="contact-email">m.ellis@expert.com</div>
+          <div class="contact-actions">
+            <button class="btn-sm-outline">&#9993; Email</button>
+            <button class="btn-sm-outline">&#128196; Matters</button>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-avatar" style="background:#374151;color:#fff">SD</div>
+          <div class="contact-name">SDNY Clerk's Office</div>
+          <div class="contact-role">Court · Federal</div>
+          <div class="contact-email">sdny.clerk@uscourts.gov</div>
+          <div class="contact-actions">
+            <button class="btn-sm-outline">&#9993; Email</button>
+            <button class="btn-sm-outline">&#128196; Matters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ CALENDAR ═══════════════════════════ -->
+    <div class="page" id="page-calendar" style="display:none">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Calendar & Deadlines</h1>
+          <p class="page-subtitle">Court dates, filing deadlines, and matter milestones</p>
+        </div>
+        <button class="btn-primary">+ Add Event</button>
+      </div>
+
+      <div class="calendar-layout">
+        <div class="card calendar-card">
+          <div class="cal-nav">
+            <button class="cal-nav-btn" onclick="changeMonth(-1)">&#8249;</button>
+            <h2 class="cal-month" id="calMonth">April 2026</h2>
+            <button class="cal-nav-btn" onclick="changeMonth(1)">&#8250;</button>
+          </div>
+          <div class="cal-grid">
+            <div class="cal-day-label">Sun</div>
+            <div class="cal-day-label">Mon</div>
+            <div class="cal-day-label">Tue</div>
+            <div class="cal-day-label">Wed</div>
+            <div class="cal-day-label">Thu</div>
+            <div class="cal-day-label">Fri</div>
+            <div class="cal-day-label">Sat</div>
+          </div>
+          <div class="cal-days" id="calDays"></div>
+        </div>
+
+        <div class="calendar-right">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Upcoming Events</h2></div>
+            <div class="event-list">
+              <div class="event-item event-urgent">
+                <div class="event-date-block">
+                  <div class="event-day">15</div>
+                  <div class="event-mon">APR</div>
+                </div>
+                <div class="event-body">
+                  <div class="event-title">Motion Filing Deadline</div>
+                  <div class="event-matter">Smith v. Jones · SDNY</div>
+                </div>
+                <span class="risk-badge risk-high">Urgent</span>
+              </div>
+              <div class="event-item event-warn">
+                <div class="event-date-block">
+                  <div class="event-day">18</div>
+                  <div class="event-mon">APR</div>
+                </div>
+                <div class="event-body">
+                  <div class="event-title">NDA Renewal Deadline</div>
+                  <div class="event-matter">Acme Corp · Contract</div>
+                </div>
+                <span class="risk-badge risk-medium">Soon</span>
+              </div>
+              <div class="event-item">
+                <div class="event-date-block">
+                  <div class="event-day">22</div>
+                  <div class="event-mon">APR</div>
+                </div>
+                <div class="event-body">
+                  <div class="event-title">Court Hearing</div>
+                  <div class="event-matter">Smith v. Jones · 10:00 AM</div>
+                </div>
+                <span class="risk-badge risk-low">Set</span>
+              </div>
+              <div class="event-item">
+                <div class="event-date-block">
+                  <div class="event-day">27</div>
+                  <div class="event-mon">APR</div>
+                </div>
+                <div class="event-body">
+                  <div class="event-title">Trust Document Filing</div>
+                  <div class="event-matter">Miller Estate · Probate</div>
+                </div>
+                <span class="risk-badge risk-low">Set</span>
+              </div>
+              <div class="event-item">
+                <div class="event-date-block">
+                  <div class="event-day">4</div>
+                  <div class="event-mon">MAY</div>
+                </div>
+                <div class="event-body">
+                  <div class="event-title">SEC Filing Deadline</div>
+                  <div class="event-matter">Sterling Holdings · Federal</div>
+                </div>
+                <span class="risk-badge risk-low">Set</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ PLANS ═══════════════════════════ -->
+    <div class="page" id="page-plans" style="display:none">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Plans & Billing</h1>
+          <p class="page-subtitle">Manage your subscription and usage</p>
+        </div>
+      </div>
+
+      <div class="plans-current">
+        <div class="card current-plan-card">
+          <div class="plan-tag">CURRENT SUBSCRIPTION</div>
+          <div class="plan-name-big">Free Tier</div>
+          <p class="plan-desc">Limited access to AI document summarization and case discovery.</p>
+          <div class="plan-stats">
+            <div class="plan-stat"><div class="ps-val">3 / 5</div><div class="ps-label">Analyses Used</div></div>
+            <div class="plan-stat"><div class="ps-val">Oct 24, 2026</div><div class="ps-label">Renewal Date</div></div>
+          </div>
+          <div class="usage-bar-wrap">
+            <div class="usage-label"><span>USAGE</span><span>60%</span></div>
+            <div class="usage-bar"><div class="usage-fill" style="width:60%"></div></div>
+            <div class="usage-remaining">2 analyses remaining this month</div>
+          </div>
+        </div>
+        <div class="card upgrade-card">
+          <div class="upgrade-title">Upgrade Today</div>
+          <div class="upgrade-desc">Unlock unlimited analyses, priority processing, and advanced clause extraction.</div>
+          <button class="btn-white" onclick="scrollToPlans()">View Plans Below</button>
+        </div>
+      </div>
+
+      <div class="plans-label">RECOMMENDED</div>
+      <div class="plans-grid">
+        <div class="plan-card">
+          <div class="plan-tier">Solo</div>
+          <div class="plan-price">$49<span>/mo</span></div>
+          <div class="plan-features">
+            <div class="plan-feature">&#10003; 50 AI contract analyses/mo</div>
+            <div class="plan-feature">&#10003; Document drafting (10/mo)</div>
+            <div class="plan-feature">&#10003; Legal research AI</div>
+            <div class="plan-feature">&#10003; Client intake portal</div>
+            <div class="plan-feature">&#10003; Basic billing tracker</div>
+            <div class="plan-feature muted">&#10005; Conflict check AI</div>
+            <div class="plan-feature muted">&#10005; Multi-user access</div>
+          </div>
+          <button class="btn-outline btn-full">Upgrade to Solo</button>
+        </div>
+        <div class="plan-card plan-featured">
+          <div class="plan-recommended">RECOMMENDED</div>
+          <div class="plan-tier">Firm</div>
+          <div class="plan-price">$249<span>/mo</span></div>
+          <div class="plan-features">
+            <div class="plan-feature">&#10003; Unlimited AI analyses</div>
+            <div class="plan-feature">&#10003; Unlimited document drafting</div>
+            <div class="plan-feature">&#10003; Advanced legal research</div>
+            <div class="plan-feature">&#10003; Client intake + conflict AI</div>
+            <div class="plan-feature">&#10003; Full billing & time tracking</div>
+            <div class="plan-feature">&#10003; Up to 10 users</div>
+            <div class="plan-feature">&#10003; Priority processing</div>
+          </div>
+          <button class="btn-white btn-full">Upgrade to Firm</button>
+        </div>
+        <div class="plan-card">
+          <div class="plan-tier">Enterprise</div>
+          <div class="plan-price">Custom</div>
+          <div class="plan-features">
+            <div class="plan-feature">&#10003; Everything in Firm</div>
+            <div class="plan-feature">&#10003; Unlimited users</div>
+            <div class="plan-feature">&#10003; On-premise deployment</div>
+            <div class="plan-feature">&#10003; Custom AI model fine-tuning</div>
+            <div class="plan-feature">&#10003; Dedicated support + SLA</div>
+            <div class="plan-feature">&#10003; API access</div>
+            <div class="plan-feature">&#10003; SSO & advanced security</div>
+          </div>
+          <button class="btn-outline btn-full">Contact Sales</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ SETTINGS ═══════════════════════════ -->
+    <div class="page" id="page-settings" style="display:none">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Settings</h1>
+          <p class="page-subtitle">Manage your account, firm, and AI preferences</p>
+        </div>
+        <button class="btn-primary" onclick="showToast('Settings saved successfully!')">Save Changes</button>
+      </div>
+
+      <div class="settings-grid">
+        <div class="settings-nav">
+          <div class="settings-nav-item active" onclick="showSettingsSection(this,'profile')">Profile</div>
+          <div class="settings-nav-item" onclick="showSettingsSection(this,'firm')">Firm Settings</div>
+          <div class="settings-nav-item" onclick="showSettingsSection(this,'ai')">AI Preferences</div>
+          <div class="settings-nav-item" onclick="showSettingsSection(this,'security')">Security</div>
+          <div class="settings-nav-item" onclick="showSettingsSection(this,'notifications')">Notifications</div>
+          <div class="settings-nav-item" onclick="showSettingsSection(this,'integrations')">Integrations</div>
+        </div>
+        <div class="settings-content">
+          <div class="settings-section" id="settings-profile">
+            <h3 class="settings-section-title">Personal Profile</h3>
+            <div class="profile-avatar-section">
+              <div class="profile-avatar-lg">JD</div>
+              <button class="btn-sm-outline">Change Photo</button>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-input" value="James" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-input" value="Donovan" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Bar Number</label>
+              <input type="text" class="form-input" value="NY-2891047" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" value="j.donovan@lexai.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Role</label>
+              <select class="form-input">
+                <option selected>Senior Partner</option>
+                <option>Partner</option>
+                <option>Associate</option>
+                <option>Paralegal</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Hourly Rate</label>
+              <input type="text" class="form-input" value="$250" />
+            </div>
+          </div>
+
+          <div class="settings-section" id="settings-firm" style="display:none">
+            <h3 class="settings-section-title">Firm Settings</h3>
+            <div class="form-group">
+              <label class="form-label">Firm Name</label>
+              <input type="text" class="form-input" value="Donovan & Associates LLP" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Bar Association</label>
+              <select class="form-input">
+                <option>New York State Bar</option>
+                <option>California Bar</option>
+                <option>ABA</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Practice Areas</label>
+              <div class="checkbox-group">
+                <label class="check-label"><input type="checkbox" checked /> Corporate Law</label>
+                <label class="check-label"><input type="checkbox" checked /> Litigation</label>
+                <label class="check-label"><input type="checkbox" checked /> Real Estate</label>
+                <label class="check-label"><input type="checkbox" /> Estate Planning</label>
+                <label class="check-label"><input type="checkbox" /> IP / Patent</label>
+                <label class="check-label"><input type="checkbox" /> Employment</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section" id="settings-ai" style="display:none">
+            <h3 class="settings-section-title">AI Preferences</h3>
+            <div class="toggle-group">
+              <div class="toggle-item">
+                <div>
+                  <div class="toggle-title">Auto-analyze uploaded documents</div>
+                  <div class="toggle-desc">Run AI analysis immediately on upload</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="toggle-item">
+                <div>
+                  <div class="toggle-title">Conflict of Interest AI Screening</div>
+                  <div class="toggle-desc">Automatically screen new clients against all matters</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="toggle-item">
+                <div>
+                  <div class="toggle-title">AI Deadline Suggestions</div>
+                  <div class="toggle-desc">Let AI calculate standard court deadlines from filing dates</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="toggle-item">
+                <div>
+                  <div class="toggle-title">Draft Review Before Save</div>
+                  <div class="toggle-desc">Show AI suggestions before saving drafted documents</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section" id="settings-security" style="display:none">
+            <h3 class="settings-section-title">Security</h3>
+            <div class="form-group">
+              <label class="form-label">Current Password</label>
+              <input type="password" class="form-input" placeholder="••••••••" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">New Password</label>
+              <input type="password" class="form-input" placeholder="••••••••" />
+            </div>
+            <div class="toggle-group">
+              <div class="toggle-item">
+                <div>
+                  <div class="toggle-title">Two-Factor Authentication</div>
+                  <div class="toggle-desc">Require 2FA for all logins</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="toggle-item">
+                <div>
+                  <div class="toggle-title">Session Timeout (30 min)</div>
+                  <div class="toggle-desc">Auto-logout after inactivity</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section" id="settings-notifications" style="display:none">
+            <h3 class="settings-section-title">Notifications</h3>
+            <div class="toggle-group">
+              <div class="toggle-item">
+                <div>
+                  <div class="toggle-title">Deadline Reminders</div>
+                  <div class="toggle-desc">48h and 24h before filing deadlines</div>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-item">
+                <div>
+                  <div class="toggle-title">New Intake Submissions</div>
+                  <div class="toggle-desc">Notify when clients complete intake forms</div>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-item">
+                <div>
+                  <div class="toggle-title">Invoice Payments</div>
+                  <div class="toggle-desc">Notify on payment received or overdue</div>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-item">
+                <div>
+                  <div class="toggle-title">AI Analysis Complete</div>
+                  <div class="toggle-desc">Notify when document analysis finishes</div>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" /><span class="toggle-slider"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section" id="settings-integrations" style="display:none">
+            <h3 class="settings-section-title">Integrations</h3>
+            <div class="integration-list">
+              <div class="integration-item">
+                <div class="int-icon" style="background:#0078D4">&#9993;</div>
+                <div class="int-body">
+                  <div class="int-name">Microsoft Outlook</div>
+                  <div class="int-desc">Sync calendar and email</div>
+                </div>
+                <span class="badge badge-success">Connected</span>
+              </div>
+              <div class="integration-item">
+                <div class="int-icon" style="background:#34A853">&#128196;</div>
+                <div class="int-body">
+                  <div class="int-name">Google Drive</div>
+                  <div class="int-desc">Import and sync documents</div>
+                </div>
+                <button class="btn-sm-outline">Connect</button>
+              </div>
+              <div class="integration-item">
+                <div class="int-icon" style="background:#0052CC">&#128196;</div>
+                <div class="int-body">
+                  <div class="int-name">Westlaw</div>
+                  <div class="int-desc">Legal research database</div>
+                </div>
+                <button class="btn-sm-outline">Connect</button>
+              </div>
+              <div class="integration-item">
+                <div class="int-icon" style="background:#FF5A00">&#128196;</div>
+                <div class="int-body">
+                  <div class="int-name">Clio</div>
+                  <div class="int-desc">Practice management sync</div>
+                </div>
+                <button class="btn-sm-outline">Connect</button>
+              </div>
+              <div class="integration-item">
+                <div class="int-icon" style="background:#7B68EE">&#128196;</div>
+                <div class="int-body">
+                  <div class="int-name">DocuSign</div>
+                  <div class="int-desc">Electronic signatures</div>
+                </div>
+                <span class="badge badge-success">Connected</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Timer Modal -->
+<div class="modal-overlay" id="timerModal" style="display:none" onclick="closeTimer(event)">
+  <div class="modal modal-sm" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Log Time Entry</h2>
+      <button class="modal-close" onclick="closeTimer()">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <div class="timer-display" id="timerDisplay">00:00:00</div>
+      <div class="timer-controls">
+        <button class="btn-primary" id="timerStartBtn" onclick="toggleTimer()">&#9654; Start</button>
+        <button class="btn-outline" onclick="resetTimer()">&#8635; Reset</button>
+      </div>
+      <div class="form-group" style="margin-top:20px">
+        <label class="form-label">Matter</label>
+        <select class="form-input">
+          <option>Smith v. Jones</option>
+          <option>Acme Corp NDA</option>
+          <option>Miller Estate</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <input type="text" class="form-input" placeholder="What did you work on?" />
+      </div>
+      <button class="btn-primary btn-full" onclick="saveTimer()">Save Entry</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
